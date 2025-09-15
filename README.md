@@ -1,4 +1,4 @@
-# Contextual RAG Ingestion & Retrieval Arbitration
+# AI Contextual RAG Ingestion & Retrieval Arbitration
 
 ![Eval Score](https://img.shields.io/badge/Eval-31%2F40-brightgreen?style=for-the-badge&logo=openai)
 ![Accuracy](https://img.shields.io/badge/Accuracy-85--90%25-blue?style=for-the-badge)
@@ -6,27 +6,34 @@
 ![Tech Stack](https://img.shields.io/badge/Stack-n8n%20%7C%20OpenAI%20%7C%20Pinecone-purple?style=for-the-badge)
 ![Competition](https://img.shields.io/badge/Agentic%20Arena-2025-yellow?style=for-the-badge)
 
-🏆 Won in the **[n8n Agentic Arena RAG Community Competition](https://community.n8n.io/t/agentic-arena-community-contest-10k-in-prizes/184246)** held on *9th of Sep. 2025* (see the drip below)
+### 🏆 This project **won** in the **[n8n Agentic Arena RAG Community Competition](https://community.n8n.io/t/agentic-arena-community-contest-10k-in-prizes/184246)** held on *9th of Sep. 2025*! 
+<details>
+<summary><em>Click here to see the drip</em>🔥</summary>
 
-alttext[`n8n-workflow-screenshot.png`]
 
-End-to-end, production-grade RAG pipeline: 
+
+
+
+</details>
+
+<img width="1308" height="661" alt="image" src="https://github.com/user-attachments/assets/219534c6-d31e-4103-9343-3b011a99dc9e" />
+
+**End-to-end, production-grade RAG pipeline:**  
 An applied build of **Contextual Retrieval** for documents that combining recursive ingestion, subject tagging, and Pinecone embeddings with an agent that arbitrates multiple retrieval strategies. In addition to a Postgres audit log for traceability.
 
-> This project is inspired by [Anthropic’s *Contextual Retrieval*](https://www.anthropic.com/news/contextual-retrieval) paper, which points out that *“traditional RAG solutions remove context when encoding information, which often results in the system failing to retrieve the relevant information from the knowledge base.”* As a remedy, Anthropic proposes *“prepending chunk-specific explanatory context … before embedding (‘Contextual Embeddings’) and creating the BM25 index (‘Contextual BM25’).”* They demonstrate that combining those techniques can reduce failed retrievals by ~49%.
+This project is inspired by [Anthropic’s *Contextual Retrieval*](https://www.anthropic.com/news/contextual-retrieval) paper, which points out that: 
+>*“traditional RAG solutions remove context when encoding information, which often results in the system failing to retrieve the relevant information from the knowledge base.”* As a remedy, Anthropic proposes *“prepending chunk-specific explanatory context … before embedding (‘Contextual Embeddings’) and creating the BM25 index (‘Contextual BM25’).”*
+
+They demonstrate that combining those techniques can reduce failed retrievals by ~49%.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/78aaf5b6-fbbd-4ee8-811e-76cc2bf2eb4c" width="90%" />
+</p>
 
 
-![AltText](`screenshot`)
+By layering recursive splitting, subject classification, and contextual tagging before embeddings, this system improves retrieval accuracy while remaining lightweight and orchestration-friendly.
+While Anthropic explores external rerankers such as [*Cohere*](https://cohere.com/rerank), I've implemented a `customReranker` that scores and reranks the top-20 Pinecone results by combining cosine similarity, token overlap, Jaccard similarity, bigram hits, and metadata boosts ultimately selecting the top-12 passages for context (weights adjustable).
 
-
-
-
-
-> By layering recursive splitting, subject classification, and contextual tagging before embeddings, this system improves retrieval accuracy while remaining lightweight and orchestration-friendly.
-> While Anthropic explores external rerankers such as [*Cohere*](https://cohere.com/rerank), I've implemented a [JS Reranker]([JS Reranker](#retrieval--reranker-collapsed-context)) that scores and reranks the top-20 Pinecone results by combining cosine similarity, token overlap, Jaccard similarity, bigram hits, and metadata boosts ultimately selecting the top-12 passages for context (weights adjustable).
-
-
-`screenshot`
 
 ## ✨ Highlights
 <ul>
@@ -40,30 +47,16 @@ An applied build of **Contextual Retrieval** for documents that combining recurs
     <li>A.1. Pinecone retrieval (top-N, collapsed string) → <code>&lt;context_A&gt;</code></li>
     <li>A.2. Custom reranker (top-N, collapsed string) → <code>&lt;context_A&gt;</code></li>
     <li>B.1. RAG Agent Pinecone retrieval → <code>&lt;context_B&gt;</code></li>
-    <li>B.2. RAG Agent compares <b>A vs B</b> (plus optional <i>think</i> tool usage) before answering</li>
+    <li>B.2. RAG Agent compares <code>&lt;context_A&gt;</code> vs <code>&lt;context_B&gt;</code> (plus optional <i>think</i> tool usage) before answering</li>
     <li><b>Delimiter-aware prompting</b> (<code>---</code> between passages) boosts comprehension & token efficiency</li>
   </ul>
 </li>
 <li>Evaluation harness with <b>robust re-ranker</b> + guardrails for “not in corpus” questions</li>
 </ul>
 
-## 📦 What’s in this repo
-
-- `README.md` (this file)  
-- `assets/` – screenshots (workflow, diagrams, misc.)  
-- `snippets/`  
-  - `python_recursive_split.py`
-  - `merge_sql.sql`  
-  - `scorer_collapsed.js`  
-  - `descriptor_prompt.txt`  
-  - `agent_system_prompt.txt`  
-  - `think_tool_desc.txt`  
-  - `agent_system_prompt.txt`
-  - `think_tool_desc.txt`
-
 ## Table of Contents
 
-- [Contextual RAG Ingestion & Retrieval Arbitration](#contextual-rag-ingestion--retrieval-arbitration)
+- [Contextual RAG Ingestion & Retrieval Arbitration](#ai-contextual-rag-ingestion--retrieval-arbitration)
 - [Prerequisites & Environment](#prerequisites--environment)
 - [1. Ingestion Pipeline](#1-ingestion-pipeline)
   - [1.1. File Input](#11-file-input-knowledgebase)
@@ -76,20 +69,33 @@ An applied build of **Contextual Retrieval** for documents that combining recurs
   - [2.1. Pinecone Retrieval](#21-pinecone-retrieval-context_a)
   - [2.2. Custom Reranker](#22-custom-reranker-context_a)
   - [2.3. RAG Agent Arbitration](#23-rag-agent-arbitration-context_b)
-- [3. Evaluation Harness](#3-evaluation-harness)
-
+  - [2.4. Postgres Audit Trail](#24-postgres-audit-trail-context_b)
+- [3. Evaluation](#3-evaluation)
+  - [3.1. Evaluation Harness](#31-evaluation-harness)
+  - [3.2. Evaluation Results](#32-evaluation-results)
+  - [3.3. Evaluation Runs](#33-evaluation-runs)
+- [4. Roadmap](#4-roadmap)
+- [5. Limitations](#5-limitations)
+- [6. Final Notes](#6-final-notes)
+- [7. License](#7-license)
 
 
 ## Prerequisites & Environment
 
 - Version `n8n@1.110.1` or latest  
-- OpenAI API key (for LLM + embeddings)  
+- OpenAI API key (embeddings `text-embedding-3-small`)  
 - Pinecone API key + Index (Metric: cosine; Dim matches your embedding model)  
 - `OPENAI_API_KEY`  or an AI of your choice
 - `PINECONE_API_KEY`, `PINECONE_ENV`, `PINECONE_INDEX`, `PINECONE_NAMESPACE`  
 - `SUPABASE_HOST`, `SUPABASE_PORT`, `SUPABASE_DB`, `SUPABASE_USER` (Optional for Audit Trail)  
 ---
 ## 1. Ingestion Pipeline 
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a00469da-ed26-4e31-979a-d0bb3423ed0c" width="90%" />
+  <br>
+  <sub><i>Simplified</i></sub>
+</p>
 
 ### **1.1. File Input** `[knowledgeBase]`
 - **Extract from File** → outputs:  
@@ -365,6 +371,14 @@ Recording Standards in MoF-policy-10, lines 1–14, Audit Log Requirements for M
 ---
 ## 2. Retrieval Pipeline 
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/82e458c6-70ce-4667-a2d2-d77801fce46d" width="90%" />
+  <br>
+  <sub><i>Simplified</i></sub>
+</p>
+
+
+
 ### **2.1. Pinecone Retrieval** `[context_A]`
 - Takes the user’s input query and embeds it with the same model used for ingestion.  
 - Sends this embedding vector to Pinecone to retrieve the **top-K most similar chunks** (in this setup: `topK = 20`).  
@@ -636,16 +650,46 @@ const WEIGHTS = {
 > - *Listing which passages are most relevant.*
 > - *Deciding citations you’ll include.*
 
+## **2.4. Postgres Audit Trail** `[context_B]`
+For traceability and compliance, the RAG agent's query and response is logged into a **Postgres database** (optional but recommended).  
+- **Auditability** → Inspect what context was retrieved and why a certain answer was given.  
+- **Compliance** → Critical for regulated environments where explainability is required.  
+- **Analytics** → Enables tracking of retrieval coverage, citation quality, and failure cases across runs.  
+- Stored:
+  - User query  
+  - Retrieved context passages (with section headers + line ranges)  
+  - RAG Agent’s answer   
+  - Citations used  
+  - Correctness score from the evaluation harness (if run in eval mode)  
+  - Timestamps and run identifiers  
+**Integration:**  
+- Tables created via `supabase/postgres`.  
+- Written directly into Postgres after each run via the **Postgres leg** connected to the RAG Agent.  
+- Fields include:  
 
+```sql
+CREATE TABLE rag_audit_log (
+    id SERIAL PRIMARY KEY,
+    query TEXT NOT NULL,
+    retrieved_context JSONB,
+    final_answer TEXT,
+    citations JSONB,
+    eval_score INT,
+    run_id UUID DEFAULT gen_random_uuid(),
+    created_at TIMESTAMP DEFAULT NOW()
+```
+- Required Credentials: `host`, `database`, `user`, `password`
 
-## 3. Evaluation Harness 
+## 3. Evaluation 
+
+## **3.1. Evaluation Harness**
 
 - The evaluation harness measures how close the RAG Agent’s answers are to curated **ground truth** responses stored in a Google Sheet.  
-1. **Eval Input** → Pulls a test question and its ground truth.  
-2. **Agent Run** → RAG Agent generates an answer.  
-3. **Eval Judge (GPT-4.1)** → Compares *agent answer* vs *ground truth* using a strict 0–5 rubric with extended reasoning and citation checks.  
-4. **Logging** → Score and reasoning are written back into the sheet.  
-5. **Aggregation** → Sheet formulas compute totals and accuracy %.  
+  - **Evaluation Input** → Pulls a test question and its ground truth.  
+  - **Agent Run** → RAG Agent generates an answer.  
+  - **LLM-as-a-Judge (GPT-4.1)** → Compares *agent answer* vs *ground truth* using a strict 0–5 rubric with extended reasoning and citation checks.  
+  - **Logging** → Score and reasoning are written back into the sheet.  
+  - **Aggregation** → Sheet formulas compute totals and accuracy %.  
 - Some ground truths deliberately include **citations from policies outside the corpus** to test if the agent hallucinates or correctly abstains.  
 
 **Scoring Criteria:**  
@@ -664,23 +708,9 @@ const WEIGHTS = {
 - Agent Answer: “Corporations cannot apply for nonprofit waivers.”  
 - Score: **4** (factually aligned, missing citation).  
 
-## Results  
+---
 
-The RAG agent was evaluated against a curated benchmark of compliance policy questions using the evaluation harness.  
-
-**Key Outcomes:**  
-- **Eval Score:** an average of 31 / 40 
-- **Accuracy:** 85–90% across test cases  
-- **Cost Efficiency:** ~\$0.25 per full run (end-to-end pipeline)  
-- **Groundedness:** No hallucinations detected when policies were missing from the corpus  
-- **Citation Quality:** >80% of correct answers included precise citations with line ranges  
-
-**Performance Highlights:**  
-- Dual-context arbitration (`context_A` vs `context_B`) reduced retrieval misses and improved factual alignment.  
-- Custom reranker improved top-K relevance compared to baseline Pinecone search alone.  
-- Evaluation harness confirmed robustness against “trap” questions that referenced policies **outside the corpus** — the agent abstained instead of hallucinating.  
-
-## Evaluation Results
+## **3.2. Evaluation Results**
 
 <table>
   <tr>
@@ -746,9 +776,13 @@ The RAG agent was evaluated against a curated benchmark of compliance policy que
     <td valign="top"><b>3</b></td>
   </tr>
 </table>
-    </small>
 
-## Evaluation Runs  
+## **3.3. Evaluation Runs** 
+
+| Accuracy | Avg Score | Cost / Run | Eval Runs |
+|----------|-----------|------------|-----------|
+| 82.5%    | 4.1/5     | $0.25      | 6         |
+
 
 | Run | Date       | RAG Eval Score | Total Score | Diff | Accuracy% *| Notes                                |
 |-----|------------|----------------|-------------|------|------------|--------------------------------------|
@@ -758,11 +792,13 @@ The RAG agent was evaluated against a curated benchmark of compliance policy que
 | 4   | 2025-09-14 | 31 / 40        | 40          | 9    | 77.5%      | *Dual retrieval+arbitration enabled* |
 | 5   | 2025-09-15 | 32 / 40        | 40          | 8    | 80.0%      | *Fine-tuned reranker weights*        |
 | 6   | 2025-09-15 | 33 / 40        | 40          | 7    | 82.5%      | *Improved citation enforcement*      |
-***Note**: Due to deliberately included out-of-corpus questions (to test hallucination handling), achieving 95%+< accuracy is not possible.*
 
-## Roadmap  
 
-Planned improvements to make the pipeline more robust, scalable, and inspection-friendly:
+**Note: Due to deliberately included out-of-corpus questions (to test hallucination handling), achieving 95%< accuracy is not possible.*
+
+## 4. Roadmap  
+
+Improvements to make the pipeline more robust, scalable, and inspection-friendly:
 
 - **Hybrid Retrieval** → Combine BM25 keyword search with dense embeddings to improve recall on sparse queries.  
 - **Advanced Rerankers** → Test Cohere and Voyage rerank APIs against the custom JS reranker for potential accuracy gains.
@@ -772,7 +808,7 @@ Planned improvements to make the pipeline more robust, scalable, and inspection-
 - **Benchmark Expansion** → Grow the eval set with harder “trap” questions and adversarial cases (more out-of-corpus, partial overlap, citation stress-tests).  
 - **Cost Controls** → Batch queries and integrate token-aware reranker pruning to keep per-run costs stable at scale.  
 
-## Limitations  
+## 5. Limitations  
 
 - **Corpus Bound** → The RAG agent cannot answer outside of the embedded corpus. Out-of-corpus questions are intentionally included in eval runs.  
 - **Citation Fragility** → Citations depend on accurate line ranges and section headers; malformed inputs reduce clarity.  
@@ -781,14 +817,15 @@ Planned improvements to make the pipeline more robust, scalable, and inspection-
 - **Scaling Constraints** → Larger corpora increase Pinecone costs and LLM token usage; pruning/namespace separation is required.  
 - **Domain-Specific Tuning** → Chunk size (1000/100 overlap) works for compliance docs, but may underperform on very short or highly tabular documents.  
 
-## Final Notes
-If you read this repositry until here, I sincerely thank you for taking the time. 
-If you have any questions, feel free to reach out to me!
+## 6. Final Notes
+This RAG pipeline is fully **production-ready** for less strictly regulated environments as it stands today. The ingestion, retrieval, reranking, and arbitration layers work reliably end-to-end, with evaluation confirming strong accuracy and groundedness.  
+For highly regulated domains (finance, government, healthcare), additional controls such as external rerankers, coverage reporting, or independent validation may be required. But for most enterprise or team knowledge bases, this stack is deployable as-is with minimal modification.  
 
-## License
+If you are reading this, I sincerely thank you for taking the time :)
+If you’d like to connect, have questions, or want to discuss RAG approaches or how this approach could fit your use case, feel free to reach out. 
+
+## 7. License
 **MIT License**
-
----
 
 Laith Mufti  
 [LinkedIn](https://www.linkedin.com/in/laith-mufti) | lysmufti@gmail.com  
