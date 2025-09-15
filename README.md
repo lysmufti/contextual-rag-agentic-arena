@@ -9,10 +9,15 @@
 ### 🏆 This project **won** in the **[n8n Agentic Arena RAG Community Competition](https://community.n8n.io/t/agentic-arena-community-contest-10k-in-prizes/184246)** held on *9th of Sep. 2025*! 
 <details>
 <summary><em>Click here to see the drip</em>🔥</summary>
+<br>
+<b>Limited edition Agentic Arena T-Shirt and Stickers prize from the n8n team:</b>
+  
+`image1`
+`image2`
+<br>
+<b>Small snippet of my submission video to the judges:</b>
 
-
-
-
+https://github.com/user-attachments/assets/e72d3819-24ab-4502-96ec-f7f712af687b
 
 </details>
 
