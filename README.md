@@ -12,8 +12,8 @@
 <br>
 <b>Limited edition Agentic Arena T-Shirt and Stickers prize from the n8n team:</b>
   
-`image1`
-`image2`
+![IMG_2985](https://github.com/user-attachments/assets/bd4a4809-54d0-4b3c-82ee-8d04ebdbb14c)
+
 <br>
 <b>Small snippet of my submission video to the judges:</b>
 
